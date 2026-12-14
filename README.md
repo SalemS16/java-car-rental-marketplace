@@ -1,207 +1,126 @@
-# Car Rental Marketplace System
+# 🚗 Car Rental Management System
 
-A Java-based peer-to-peer car rental marketplace application built using Java Swing, JDBC, and PostgreSQL.
+A Java-based Car Rental Management System developed using Java Swing, JDBC, and PostgreSQL. The application allows customers to browse available vehicles, rent cars, manage their rentals, and return vehicles, while administrators manage the company's fleet, customers, and rental operations.
 
-This project allows users to:
-- Register and login
-- List their own cars for rent
-- Search available cars by location
-- Rent cars from other users
-- Return rented cars
-- View rental history
-- Manage listed vehicles
+## 📌 Project Overview
 
-The application follows a layered architecture using DAO, Session Management, Swing UI Panels, and PostgreSQL database integration.
+The Car Rental Management System is designed to simplify vehicle rental operations through a desktop-based application.
 
----
+The system follows a role-based approach with two types of users:
 
-# Features
+- **Admin:** Manages company vehicles, customer accounts, rental records, and reports.
+- **Customer:** Registers, logs in, browses available cars, rents vehicles, views rental history, and returns rented vehicles.
 
-## Authentication System
-- User Registration
-- User Login
-- Forgot Username
-- Forgot Password
-- Session Management
-- Logout
+## ✨ Features
 
----
+### 👤 Customer Features
+- Customer registration and login.
+- Browse available rental vehicles.
+- Rent cars based on rental duration.
+- Automatic rental cost calculation.
+- View personal rental history.
+- Return rented vehicles.
+- Manage profile information.
+- Change account password.
 
-## Marketplace Features
-- Give Car on Rent
-- Rent Available Cars
-- Location-Based Search
-- Car Availability Management
-- Return Car System
+### 🛠️ Admin Features
+- Secure admin login.
+- Admin dashboard.
+- Manage company vehicle fleet.
+- Manage customer accounts.
+- View and manage rental records.
+- Generate and view rental reports.
+- Update admin account information.
+- Change admin password.
 
----
+## 💻 Technology Stack
 
-## User Dashboard
-- Home Dashboard
-- My Rentals
-- My Listed Cars
-- Profile Section
-- About Section
-- Refresh Dashboard
+| Technology | Purpose |
+|---|---|
+| Java | Core application development |
+| Java Swing | Desktop user interface |
+| JDBC | Database connectivity |
+| PostgreSQL | Database management |
+| IntelliJ IDEA | Development environment |
+| Git & GitHub | Version control |
 
----
+## 🏗️ Project Structure
 
-## Database Features
-- JDBC Connectivity
-- PostgreSQL Integration
-- DAO Layer Architecture
-- Foreign Key Relationships
-- Dynamic Data Fetching
-
----
-
-# Technologies Used
-
-- Java
-- Java Swing
-- JDBC
-- PostgreSQL
-- IntelliJ IDEA
-- Git & GitHub
-
----
-
-# Project Structure
-
-src/
+```text
+CarRentalSystem/
 │
-├── DAO_Layer
-├── Database
-├── Model_Layer
-├── Session
-├── UI_Layer
-└── Test
+├── src/
+│   └── CarRentalSystem/
+│       ├── DAO_Layer/
+│       ├── Database/
+│       ├── Model_Layer/
+│       ├── Session/
+│       └── UI_Layer/
+│
+└── Main.java
+```
 
----
+### Architecture
 
-# Database Tables
+The project follows a layered structure:
 
-## customer
-Stores:
-- Customer ID
-- Name
-- Username
-- Email
-- Password
-- Phone
+- **UI Layer:** Handles application screens and user interactions.
+- **DAO Layer:** Handles database operations using JDBC.
+- **Model Layer:** Represents application entities such as vehicles.
+- **Database Layer:** Manages PostgreSQL connectivity.
+- **Session Layer:** Maintains logged-in user session information.
 
----
+## 🗄️ Database
 
-## car
-Stores:
-- Car Details
-- Category
-- Price Per Day
-- Location
-- Availability
-- Owner ID
+The application uses PostgreSQL to store and manage:
 
----
+- Customer and administrator information.
+- Vehicle details and availability.
+- Rental transactions.
+- Rental status and return information.
 
-## rental
-Stores:
-- Rental Information
-- Customer ID
-- Car ID
-- Rental Days
-- Total Price
-- Rental Date
+## ⚙️ Setup and Installation
 
----
+### Prerequisites
+- Java Development Kit (JDK).
+- IntelliJ IDEA or another Java IDE.
+- PostgreSQL.
+- PostgreSQL JDBC Driver.
 
-# Application Workflow
+### Steps
 
-User Login/Register
-↓
-Dashboard
-↓
-List Car OR Rent Car
-↓
-Rental Stored in Database
-↓
-Car Availability Updated
-↓
-Return Car
-↓
-Availability Restored
-
----
-
-# How To Run
-
-## 1. Clone Repository
+1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/car-rental-marketplace.git
+git clone https://github.com/SalemS16/java-car-rental-marketplace.git
 ```
 
----
+2. Open the project in IntelliJ IDEA.
 
-## 2. Open Project in IntelliJ IDEA
+3. Create a PostgreSQL database named:
 
-Import project as Java project.
-
----
-
-## 3. Configure PostgreSQL
-
-Create database and required tables:
-- customer
-- car
-- rental
-
-Update database credentials in:
-
-```text
-DBConnection.java
+```sql
+CREATE DATABASE car_rental;
 ```
 
----
+4. Configure your PostgreSQL connection details in `DBConnection.java`.
 
-## 4. Add PostgreSQL JDBC Driver
+5. Ensure the PostgreSQL JDBC driver is added to the project dependencies.
 
-Add PostgreSQL JDBC `.jar` file to project libraries.
+6. Configure the required database tables.
 
----
+7. Run the application using `Main.java`.
 
-## 5. Run Project
+## 🎯 Project Objective
 
-Run:
+The objective of this project is to develop a user-friendly desktop application that simplifies car rental operations, improves vehicle management, and provides an organized platform for administrators and customers.
 
-```text
-Main.java
-```
+## 👨‍💻 Developer
 
-or launch:
+**Salem Saudagar**
 
-```text
-WelcomeUI.java
-```
+GitHub: [SalemS16](https://github.com/SalemS16)
 
 ---
 
-# Future Improvements
-
-- Car Images
-- Admin Dashboard
-- Ratings & Reviews
-- Payment Integration
-- Email Verification
-- Earnings Dashboard
-- Edit Profile
-- Notifications
-
----
-
-# Developer
-
-Salem Saudagar
-
-Java Developer 
-
----
+*Developed as a Java-based desktop application using Java Swing, JDBC, and PostgreSQL.*

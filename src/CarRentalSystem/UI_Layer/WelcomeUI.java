@@ -1,188 +1,196 @@
+
 package CarRentalSystem.UI_Layer;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
 public class WelcomeUI extends JFrame {
 
+    private final Color NAVY = new Color(23, 37, 84);
+    private final Color BLUE = new Color(37, 99, 235);
+    private final Color BACKGROUND = new Color(241, 245, 249);
+    private final Color MUTED = new Color(100, 116, 139);
+
     public WelcomeUI() {
 
-        setTitle("Car Rental Marketplace");
-
-        setSize(700, 500);
-
+        setTitle("Car Rental System");
+        setSize(1050, 720);
+        setMinimumSize(new Dimension(800, 600));
         setLocationRelativeTo(null);
-
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         setLayout(new BorderLayout());
+        getContentPane().setBackground(BACKGROUND);
 
+        // ===== HEADER =====
 
-        // ===== Main Background Panel =====
+        JPanel headerPanel = new JPanel();
+        headerPanel.setBackground(NAVY);
+        headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
+        headerPanel.setBorder(new EmptyBorder(55, 20, 55, 20));
 
-        JPanel mainPanel = new JPanel();
+        JLabel brandLabel = new JLabel("CAR RENTAL SYSTEM");
+        brandLabel.setFont(new Font("Arial", Font.BOLD, 42));
+        brandLabel.setForeground(Color.WHITE);
+        brandLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-
-        mainPanel.setBorder(
-                BorderFactory.createEmptyBorder(40, 50, 40, 50)
+        JLabel taglineLabel = new JLabel(
+                "Your Journey, Our Priority"
         );
+        taglineLabel.setFont(new Font("Arial", Font.PLAIN, 23));
+        taglineLabel.setForeground(Color.WHITE);
+        taglineLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-
-        // ===== Title =====
-
-        JLabel title = new JLabel(
-                "CAR RENTAL MARKETPLACE"
+        JLabel descriptionLabel = new JLabel(
+                "Find the perfect car for your next journey."
         );
+        descriptionLabel.setFont(new Font("Arial", Font.PLAIN, 16));
+        descriptionLabel.setForeground(new Color(203, 213, 225));
+        descriptionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        title.setFont(new Font("Arial", Font.BOLD, 32));
-
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-
-        // ===== Subtitle =====
-
-        JLabel subtitle = new JLabel(
-                "Rent Cars Or List Your Own Car For Rent"
+        JLabel featuresLabel = new JLabel(
+                "Easy Booking  •  Reliable Vehicles  •  Customer Support"
         );
+        featuresLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        featuresLabel.setForeground(new Color(203, 213, 225));
+        featuresLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        subtitle.setFont(new Font("Arial", Font.PLAIN, 18));
+        headerPanel.add(brandLabel);
+        headerPanel.add(Box.createVerticalStrut(15));
+        headerPanel.add(taglineLabel);
+        headerPanel.add(Box.createVerticalStrut(12));
+        headerPanel.add(descriptionLabel);
+        headerPanel.add(Box.createVerticalStrut(12));
+        headerPanel.add(featuresLabel);
 
-        subtitle.setForeground(Color.DARK_GRAY);
-
-        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(headerPanel, BorderLayout.NORTH);
 
 
-        // ===== Marketplace Info =====
+        // ===== CENTER PANEL =====
 
-        JLabel info = new JLabel(
-                "Trusted Marketplace • Multiple Locations • Verified Users"
+        JPanel centerPanel = new JPanel();
+        centerPanel.setBackground(BACKGROUND);
+        centerPanel.setLayout(new BoxLayout(centerPanel, BoxLayout.Y_AXIS));
+        centerPanel.setBorder(new EmptyBorder(45, 30, 35, 30));
+
+        JLabel welcomeLabel = new JLabel("Welcome!");
+        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 32));
+        welcomeLabel.setForeground(NAVY);
+        welcomeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JLabel instructionLabel = new JLabel(
+                "Get started with our car rental service."
         );
-
-        info.setFont(new Font("Arial", Font.PLAIN, 14));
-
-        info.setForeground(Color.GRAY);
-
-        info.setAlignmentX(Component.CENTER_ALIGNMENT);
+        instructionLabel.setFont(new Font("Arial", Font.PLAIN, 16));
+        instructionLabel.setForeground(MUTED);
+        instructionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
 
-        // ===== Buttons =====
+        // ===== CREATE ACCOUNT BUTTON =====
 
-        JButton createAccountBtn =
-                new JButton("Create Account");
+        JButton createAccountButton =
+                new JButton("Create Customer Account");
 
-        JButton loginBtn =
-                new JButton("Login");
-
-
-        // Main Button Style
-
-        createAccountBtn.setFont(
+        createAccountButton.setFont(
                 new Font("Arial", Font.BOLD, 18)
         );
 
-        createAccountBtn.setMaximumSize(
-                new Dimension(260, 50)
+        createAccountButton.setForeground(Color.WHITE);
+        createAccountButton.setBackground(BLUE);
+        createAccountButton.setFocusPainted(false);
+        createAccountButton.setBorderPainted(false);
+        createAccountButton.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
         );
 
-        createAccountBtn.setFocusPainted(false);
-
-
-        // Secondary Button Style
-
-        loginBtn.setFont(
-                new Font("Arial", Font.PLAIN, 16)
+        createAccountButton.setAlignmentX(
+                Component.CENTER_ALIGNMENT
         );
 
-        loginBtn.setMaximumSize(
-                new Dimension(180, 40)
+        createAccountButton.setMaximumSize(
+                new Dimension(380, 55)
         );
 
-        loginBtn.setFocusPainted(false);
 
+        // ===== LOGIN BUTTON =====
 
-        createAccountBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JButton loginButton = new JButton("Login");
 
-        loginBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-
-        // ===== Footer =====
-
-        JLabel footer = new JLabel(
-                "Safe Rentals • Marketplace Platform • Customer Support"
+        loginButton.setFont(
+                new Font("Arial", Font.BOLD, 17)
         );
 
-        footer.setFont(new Font("Arial", Font.PLAIN, 12));
+        loginButton.setForeground(NAVY);
+        loginButton.setBackground(Color.WHITE);
+        loginButton.setFocusPainted(false);
+        loginButton.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
 
-        footer.setForeground(Color.GRAY);
+        loginButton.setAlignmentX(
+                Component.CENTER_ALIGNMENT
+        );
 
-        footer.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-
-        // ===== Add Components =====
-
-        mainPanel.add(Box.createVerticalGlue());
-
-        mainPanel.add(title);
-
-        mainPanel.add(Box.createRigidArea(
-                new Dimension(0, 15)
-        ));
-
-        mainPanel.add(subtitle);
-
-        mainPanel.add(Box.createRigidArea(
-                new Dimension(0, 10)
-        ));
-
-        mainPanel.add(info);
-
-        mainPanel.add(Box.createRigidArea(
-                new Dimension(0, 50)
-        ));
-
-        mainPanel.add(createAccountBtn);
-
-        mainPanel.add(Box.createRigidArea(
-                new Dimension(0, 20)
-        ));
-
-        mainPanel.add(loginBtn);
-
-        mainPanel.add(Box.createRigidArea(
-                new Dimension(0, 60)
-        ));
-
-        mainPanel.add(footer);
-
-        mainPanel.add(Box.createVerticalGlue());
+        loginButton.setMaximumSize(
+                new Dimension(270, 48)
+        );
 
 
-        add(mainPanel, BorderLayout.CENTER);
+        // ===== ADD COMPONENTS =====
+
+        centerPanel.add(welcomeLabel);
+        centerPanel.add(Box.createVerticalStrut(12));
+
+        centerPanel.add(instructionLabel);
+        centerPanel.add(Box.createVerticalStrut(45));
+
+        centerPanel.add(createAccountButton);
+        centerPanel.add(Box.createVerticalStrut(20));
+
+        centerPanel.add(loginButton);
+
+        add(centerPanel, BorderLayout.CENTER);
 
 
-        // ===== Actions =====
+        // ===== FOOTER =====
 
-        createAccountBtn.addActionListener(e -> {
+        JPanel footerPanel = new JPanel();
+        footerPanel.setBackground(BACKGROUND);
+        footerPanel.setBorder(new EmptyBorder(15, 10, 25, 10));
+
+        JLabel footerLabel = new JLabel(
+                "Reliable Cars  •  Easy Rentals  •  Customer Support"
+        );
+
+        footerLabel.setFont(
+                new Font("Arial", Font.PLAIN, 13)
+        );
+
+        footerLabel.setForeground(MUTED);
+
+        footerPanel.add(footerLabel);
+
+        add(footerPanel, BorderLayout.SOUTH);
+
+
+        // ===== BUTTON ACTIONS =====
+
+        createAccountButton.addActionListener(e -> {
 
             new RegisterUI();
-
             dispose();
 
         });
 
-
-        loginBtn.addActionListener(e -> {
+        loginButton.addActionListener(e -> {
 
             new LoginUI();
-
             dispose();
 
         });
 
 
         setVisible(true);
-
     }
-
 }

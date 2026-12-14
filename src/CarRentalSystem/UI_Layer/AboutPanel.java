@@ -1,167 +1,160 @@
+
 package CarRentalSystem.UI_Layer;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
 public class AboutPanel extends JPanel {
 
+    private final Color NAVY = new Color(18, 38, 63);
+    private final Color ACCENT = new Color(52, 120, 190);
+    private final Color BACKGROUND = new Color(245, 247, 250);
+    private final Color TEXT = new Color(55, 65, 80);
+
     public AboutPanel() {
 
-        setLayout(
-                new BoxLayout(this, BoxLayout.Y_AXIS)
-        );
+        setLayout(new GridBagLayout());
+        setBackground(BACKGROUND);
 
-        setBorder(
-                BorderFactory.createEmptyBorder(40, 60, 40, 60)
-        );
-
-
-        // ===== Title =====
-
-        JLabel title = new JLabel(
-                "About Car Rental Marketplace"
-        );
-
-        title.setFont(
-                new Font("Arial", Font.BOLD, 30)
-        );
-
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-
-        // ===== Subtitle =====
-
-        JLabel subtitle = new JLabel(
-                "Peer-To-Peer Car Rental Platform"
-        );
-
-        subtitle.setFont(
-                new Font("Arial", Font.PLAIN, 18)
-        );
-
-        subtitle.setForeground(Color.GRAY);
-
-        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-
-        // ===== Description =====
-
-        JTextArea description = new JTextArea(
-
-                "Car Rental Marketplace is a peer-to-peer platform " +
-                        "where users can rent vehicles from others or list " +
-                        "their own cars for rent.\n\n" +
-
-                        "The platform supports:\n" +
-                        "• User Authentication\n" +
-                        "• Vehicle Listings\n" +
-                        "• Location-Based Search\n" +
-                        "• Rental Booking\n" +
-                        "• Rental History Tracking\n" +
-                        "• Marketplace Inventory Management"
-
-        );
-
-        description.setEditable(false);
-
-        description.setFont(
-                new Font("Arial", Font.PLAIN, 16)
-        );
-
-        description.setLineWrap(true);
-
-        description.setWrapStyleWord(true);
-
-        description.setBackground(
-                getBackground()
-        );
-
-        description.setMaximumSize(
-                new Dimension(700, 220)
-        );
-
-
-        // ===== Developer Card =====
-
-        JPanel developerCard = new JPanel();
-
-        developerCard.setLayout(
-                new GridLayout(3, 2, 15, 15)
-        );
-
-        developerCard.setMaximumSize(
-                new Dimension(500, 150)
-        );
-
-        developerCard.setBorder(
-                BorderFactory.createTitledBorder(
-                        "Developer Information"
+        JPanel mainCard = new JPanel();
+        mainCard.setLayout(new BoxLayout(mainCard, BoxLayout.Y_AXIS));
+        mainCard.setBackground(Color.WHITE);
+        mainCard.setBorder(
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(
+                                new Color(225, 230, 235)
+                        ),
+                        new EmptyBorder(35, 45, 35, 45)
                 )
         );
 
+        mainCard.setPreferredSize(new Dimension(750, 550));
 
-        developerCard.add(new JLabel("Developer"));
+        // ===== TITLE =====
+        JLabel title = new JLabel("About Car Rental System");
+        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setForeground(NAVY);
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        developerCard.add(new JLabel("Salem Saudagar"));
+        JLabel subtitle = new JLabel("Your Journey, Our Priority");
+        subtitle.setFont(new Font("Arial", Font.BOLD, 18));
+        subtitle.setForeground(ACCENT);
+        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        // ===== INTRODUCTION =====
+        JTextArea description = new JTextArea(
+                "Car Rental System is a vehicle rental management " +
+                        "application designed to make renting cars simple " +
+                        "and convenient.\n\n" +
 
-        developerCard.add(new JLabel("Project Type"));
+                        "Customers can explore available vehicles, book cars " +
+                        "according to their requirements, view their rental " +
+                        "history and return rented vehicles.\n\n" +
 
-        developerCard.add(new JLabel(
-                "Java Swing Marketplace Application"
-        ));
-
-
-        developerCard.add(new JLabel("Technology"));
-
-        developerCard.add(new JLabel(
-                "Java • Swing • JDBC • PostgreSQL"
-        ));
-
-
-        // ===== Support Label =====
-
-        JLabel support = new JLabel(
-                "Support Contact: support@carmarketplace.com"
+                        "The system also provides administrative facilities " +
+                        "for managing vehicles, customers, rental records " +
+                        "and business reports."
         );
 
-        support.setFont(
-                new Font("Arial", Font.PLAIN, 14)
+        description.setEditable(false);
+        description.setLineWrap(true);
+        description.setWrapStyleWord(true);
+        description.setFont(new Font("Arial", Font.PLAIN, 15));
+        description.setForeground(TEXT);
+        description.setBackground(Color.WHITE);
+        description.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        // ===== FEATURES =====
+        JPanel featureCard = createInfoCard(
+                "Our Services",
+                "• Browse available company vehicles\n" +
+                        "• Book vehicles for your journey\n" +
+                        "• Return rented vehicles\n" +
+                        "• Track rental history\n" +
+                        "• Manage your customer profile"
         );
 
-        support.setForeground(Color.GRAY);
+        // ===== TECHNOLOGY =====
+        JPanel technologyCard = createInfoCard(
+                "Technology Used",
+                "Java • Java Swing • JDBC • PostgreSQL"
+        );
 
-        support.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // ===== DEVELOPER =====
+        JPanel developerCard = createInfoCard(
+                "Project Information",
+                "Developer: Salem Saudagar\n" +
+                        "Project: Car Rental System\n" +
+                        "Application Type: Desktop Application"
+        );
 
+        // ===== FOOTER =====
+        JLabel footer = new JLabel(
+                "Thank you for choosing Car Rental System!"
+        );
 
-        // ===== Add Components =====
+        footer.setFont(new Font("Arial", Font.BOLD, 14));
+        footer.setForeground(ACCENT);
+        footer.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        add(title);
+        // ===== ADD COMPONENTS =====
+        mainCard.add(title);
+        mainCard.add(Box.createRigidArea(new Dimension(0, 10)));
 
-        add(Box.createRigidArea(
-                new Dimension(0, 10)
-        ));
+        mainCard.add(subtitle);
+        mainCard.add(Box.createRigidArea(new Dimension(0, 25)));
 
-        add(subtitle);
+        mainCard.add(description);
+        mainCard.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        add(Box.createRigidArea(
-                new Dimension(0, 35)
-        ));
+        mainCard.add(featureCard);
+        mainCard.add(Box.createRigidArea(new Dimension(0, 15)));
 
-        add(description);
+        mainCard.add(technologyCard);
+        mainCard.add(Box.createRigidArea(new Dimension(0, 15)));
 
-        add(Box.createRigidArea(
-                new Dimension(0, 35)
-        ));
+        mainCard.add(developerCard);
+        mainCard.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        add(developerCard);
+        mainCard.add(footer);
 
-        add(Box.createRigidArea(
-                new Dimension(0, 30)
-        ));
-
-        add(support);
-
+        add(mainCard);
     }
 
+    // ===== REUSABLE INFORMATION CARD =====
+    private JPanel createInfoCard(String heading, String content) {
+
+        JPanel card = new JPanel(new BorderLayout(10, 8));
+        card.setBackground(new Color(248, 250, 253));
+
+        card.setBorder(
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(
+                                new Color(225, 230, 235)
+                        ),
+                        new EmptyBorder(12, 18, 12, 18)
+                )
+        );
+
+        JLabel title = new JLabel(heading);
+        title.setFont(new Font("Arial", Font.BOLD, 16));
+        title.setForeground(NAVY);
+
+        JTextArea details = new JTextArea(content);
+        details.setEditable(false);
+        details.setOpaque(false);
+        details.setLineWrap(true);
+        details.setWrapStyleWord(true);
+        details.setFont(new Font("Arial", Font.PLAIN, 14));
+        details.setForeground(TEXT);
+
+        card.add(title, BorderLayout.NORTH);
+        card.add(details, BorderLayout.CENTER);
+
+        card.setAlignmentX(Component.CENTER_ALIGNMENT);
+        card.setMaximumSize(new Dimension(660, 150));
+
+        return card;
+    }
 }

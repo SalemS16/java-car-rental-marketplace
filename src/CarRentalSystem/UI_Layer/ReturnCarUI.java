@@ -1,3 +1,4 @@
+
 package CarRentalSystem.UI_Layer;
 
 import CarRentalSystem.DAO_Layer.RentalDAO;
@@ -11,36 +12,21 @@ import java.sql.ResultSet;
 public class ReturnCarUI extends JPanel {
 
     private JTable rentalTable;
-
     private DefaultTableModel tableModel;
 
     public ReturnCarUI() {
 
         setLayout(new BorderLayout());
 
-
-        // ===== Title =====
-
-        JLabel title = new JLabel(
-                "Return Car",
-                SwingConstants.CENTER
-        );
-
-        title.setFont(
-                new Font("Arial", Font.BOLD, 28)
-        );
-
-        title.setBorder(
-                BorderFactory.createEmptyBorder(20, 10, 20, 10)
-        );
+        // ===== TITLE =====
+        JLabel title = new JLabel("Return Car", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 28));
+        title.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
 
         add(title, BorderLayout.NORTH);
 
-
-        // ===== Table =====
-
+        // ===== TABLE =====
         String[] columns = {
-
                 "Rental ID",
                 "Car ID",
                 "Brand",
@@ -48,199 +34,160 @@ public class ReturnCarUI extends JPanel {
                 "Days",
                 "Total Price",
                 "Rental Date"
-
         };
 
+        tableModel = new DefaultTableModel(columns, 0) {
 
-        tableModel =
-                new DefaultTableModel(columns, 0);
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
-        rentalTable =
-                new JTable(tableModel);
-
+        rentalTable = new JTable(tableModel);
         rentalTable.setRowHeight(28);
+        rentalTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-
-        JScrollPane scrollPane =
-                new JScrollPane(rentalTable);
-
+        JScrollPane scrollPane = new JScrollPane(rentalTable);
         add(scrollPane, BorderLayout.CENTER);
 
-
-        // ===== Bottom Panel =====
-
+        // ===== BOTTOM PANEL =====
         JPanel bottomPanel = new JPanel();
-
         bottomPanel.setBorder(
                 BorderFactory.createEmptyBorder(15, 10, 15, 10)
         );
 
-
-        JButton returnBtn =
-                new JButton("Return Selected Car");
-
-
-        returnBtn.setFont(
-                new Font("Arial", Font.BOLD, 18)
-        );
-
-        returnBtn.setPreferredSize(
-                new Dimension(260, 45)
-        );
-
+        JButton returnBtn = new JButton("Return Selected Car");
+        returnBtn.setFont(new Font("Arial", Font.BOLD, 18));
+        returnBtn.setPreferredSize(new Dimension(260, 45));
 
         bottomPanel.add(returnBtn);
-
         add(bottomPanel, BorderLayout.SOUTH);
 
-
-        // ===== Load Data =====
-
+        // ===== LOAD DATA =====
         loadRentals();
 
-
-        // ===== Action =====
-
+        // ===== ACTION =====
         returnBtn.addActionListener(e -> returnCar());
-
     }
 
-
-
+    // ================= LOAD ACTIVE RENTALS =================
     private void loadRentals() {
 
         try {
 
             tableModel.setRowCount(0);
 
+            String customerId = SessionManager.getCustomerId();
 
-            String customerId =
-                    SessionManager.getCustomerId();
+            RentalDAO dao = new RentalDAO();
 
+            ResultSet rs = dao.getCustomerRentals(customerId);
 
-            RentalDAO dao =
-                    new RentalDAO();
-
-
-            ResultSet rs =
-                    dao.getCustomerRentals(customerId);
-
+            if (rs == null) {
+                throw new Exception("Unable to retrieve rental records.");
+            }
 
             while (rs.next()) {
 
-                tableModel.addRow(new Object[] {
+                String status = rs.getString("status");
 
-                        rs.getInt("rental_id"),
+                // Display only active rentals
+                if ("ACTIVE".equalsIgnoreCase(status)) {
 
-                        rs.getString("car_id"),
-
-                        rs.getString("brand"),
-
-                        rs.getString("model"),
-
-                        rs.getInt("days"),
-
-                        rs.getDouble("total_price"),
-
-                        rs.getTimestamp("rental_date")
-
-                });
-
+                    tableModel.addRow(new Object[] {
+                            rs.getInt("rental_id"),
+                            rs.getString("car_id"),
+                            rs.getString("brand"),
+                            rs.getString("model"),
+                            rs.getInt("days"),
+                            rs.getDouble("total_price"),
+                            rs.getTimestamp("rental_date")
+                    });
+                }
             }
 
-        }
+            rs.close();
 
-        catch (Exception e) {
+            // No popup when there are no active rentals.
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Failed to load rentals"
+                    "Failed to load rentals: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
             );
-
         }
-
     }
 
-
-
+    // ================= RETURN CAR =================
     private void returnCar() {
 
         try {
 
-            int selectedRow =
-                    rentalTable.getSelectedRow();
-
+            int selectedRow = rentalTable.getSelectedRow();
 
             if (selectedRow == -1) {
 
                 JOptionPane.showMessageDialog(
                         this,
-                        "Please select a rental"
+                        "Please select a rental."
                 );
 
                 return;
-
             }
 
+            int rentalId = Integer.parseInt(
+                    tableModel.getValueAt(selectedRow, 0).toString()
+            );
 
-            int rentalId =
-                    Integer.parseInt(
-                            tableModel.getValueAt(
-                                    selectedRow,
-                                    0
-                            ).toString()
-                    );
+            String carId = tableModel.getValueAt(
+                    selectedRow, 1
+            ).toString();
 
-
-            String carId =
-                    tableModel.getValueAt(
-                            selectedRow,
-                            1
-                    ).toString();
-
-
-            int confirm =
-                    JOptionPane.showConfirmDialog(
-                            this,
-                            "Confirm return for Car ID: " + carId + "?",
-                            "Return Confirmation",
-                            JOptionPane.YES_NO_OPTION
-                    );
-
+            int confirm = JOptionPane.showConfirmDialog(
+                    this,
+                    "Confirm return for Car ID: " + carId + "?",
+                    "Return Confirmation",
+                    JOptionPane.YES_NO_OPTION
+            );
 
             if (confirm != JOptionPane.YES_OPTION) {
-
                 return;
-
             }
 
+            RentalDAO dao = new RentalDAO();
 
-            RentalDAO dao =
-                    new RentalDAO();
-
-
-            dao.returnCar(rentalId, carId);
-
+            dao.returnCar(
+                    rentalId,
+                    carId,
+                    SessionManager.getCustomerId()
+            );
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Car Returned Successfully!"
+                    "Car Returned Successfully!",
+                    "Return Successful",
+                    JOptionPane.INFORMATION_MESSAGE
             );
 
-
+            // Refresh active rentals
             loadRentals();
 
-        }
+        } catch (Exception e) {
 
-        catch (Exception e) {
+            e.printStackTrace();
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Return failed"
+                    "Return failed: " + e.getMessage(),
+                    "Return Error",
+                    JOptionPane.ERROR_MESSAGE
             );
-
         }
-
     }
-
 }
